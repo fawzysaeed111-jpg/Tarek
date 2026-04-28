@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MegaBulk Pro | نظام غذائي للضخامة القصوى (AAS + GH)</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a0f1e 0%, #0c1222 100%);
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Cairo', sans-serif;
+            padding: 2rem 1rem;
+            color: #eef2ff;
+        }
+
+        /* main container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(3px);
+            border-radius: 3rem;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.8), inset 0 1px 1px rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            overflow: hidden;
+            padding: 2rem 2rem 2.5rem;
+        }
+
+        /* header section */
+        .hero {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px dashed rgba(255,215,0,0.3);
+            padding-bottom: 1.2rem;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #F5E56B, #FFB347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            letter-spacing: -0.5px;
+            font-weight: 800;
+        }
+        .hero h1 i {
+            background: none;
+            -webkit-background-clip: unset;
+            color: #FFB347;
+            margin: 0 10px;
+        }
+        .hero .badge {
+            background: #1e293b;
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 18px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+            border: 1px solid #FFB34755;
+        }
+        .badge i {
+            margin-left: 8px;
+            margin-right: 5px;
+        }
+
+        /* lang toggle */
+        .lang-switch {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-bottom: 1.8rem;
+        }
+        .lang-btn {
+            background: #0f172a;
+            border: 1px solid #334155;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #cbd5e1;
+        }
+        .lang-btn.active {
+            background: #F59E0B;
+            border-color: #F59E0B;
+            color: #0f0f1a;
+            box-shadow: 0 0 10px rgba(245,158,11,0.4);
+        }
+
+        /* cards grid */
+        .grid-meals {
+            display: flex;
+            flex-direction: column;
+            gap: 1.7rem;
+        }
+        .meal-card {
+            background: rgba(18, 25, 45, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            border: 1px solid rgba(255, 180, 70, 0.25);
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        .meal-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(245, 158, 11, 0.6);
+            box-shadow: 0 20px 30px -12px black;
+        }
+        .card-header {
+            background: linear-gradient(95deg, #1e2a3a, #0f172a);
+            padding: 1rem 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #F59E0B33;
+        }
+        .card-header i {
+            font-size: 1.9rem;
+            color: #F59E0B;
+        }
+        .card-header h2 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+        .card-header .time-badge {
+            margin-right: auto;
+            background: #00000055;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+        }
+        .meal-content {
+            padding: 1.4rem 1.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            justify-content: space-between;
+        }
+        .food-list {
+            flex: 2;
+            min-width: 240px;
+        }
+        .food-list ul {
+            list-style: none;
+        }
+        .food-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            font-size: 1rem;
+            border-bottom: 1px dashed #33415560;
+            padding-bottom: 7px;
+        }
+        .food-list li strong {
+            color: #FACC15;
+            min-width: 130px;
+            font-weight: 600;
+        }
+        .macro-box {
+            flex: 1;
+            background: #0a0f1c99;
+            border-radius: 1.5rem;
+            padding: 0.9rem 1.2rem;
+            border-right: 3px solid #F59E0B;
+            min-width: 170px;
+        }
+        .macro-box p {
+            margin: 6px 0;
+            font-weight: 500;
+        }
+        .macro-box i {
+            width: 24px;
+            color: #F59E0B;
+        }
+
+        /* totals section */
+        .totals-wrapper {
+            margin-top: 2.8rem;
+            background: linear-gradient(120deg, #0f172a, #111827);
+            border-radius: 2rem;
+            padding: 1.2rem 2rem;
+            border: 1px solid #F59E0B55;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .total-stats {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .total-item {
+            background: #00000044;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-weight: bold;
+        }
+        .total-item span:first-child {
+            color: #9ca3af;
+        }
+        .total-item span:last-child {
+            color: #FFD966;
+            font-size: 1.3rem;
+            margin-right: 10px;
+        }
+        .note-roid {
+            font-size: 0.85rem;
+            background: #1e1b2b;
+            padding: 8px 16px;
+            border-radius: 2rem;
+            color: #ffbc6e;
+        }
+
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #7c8fb0;
+            border-top: 1px solid #2d3a5e;
+            padding-top: 1.3rem;
+        }
+
+        @media (max-width: 760px) {
+            .container {
+                padding: 1rem;
+            }
+            .meal-content {
+                flex-direction: column;
+            }
+            .card-header h2 {
+                font-size: 1.2rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* language classes */
+        .en {
+            direction: ltr;
+            text-align: left;
+        }
+        .ar {
+            direction: rtl;
+            text-align: right;
+        }
+        .lang-group {
+            transition: 0.1s;
+        }
+        .hide-lang {
+            display: none;
+        }
+        body[dir="rtl"] .food-list li strong {
+            min-width: 140px;
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+    <div class="lang-switch">
+        <button class="lang-btn active" id="btn-ar">🇸🇦 العربية</button>
+        <button class="lang-btn" id="btn-en">🇬🇧 English</button>
+    </div>
+
+    <div class="hero">
+        <h1><i class="fas fa-dumbbell"></i> MEGABULK <span style="color:#FFD966;">|</span> GH + AAS <i class="fas fa-syringe"></i></h1>
+        <div class="badge"><i class="fas fa-bolt"></i> حجم هائل + تضخيم عضلي متقدم | Hyperplasia & Supercompensation </div>
+    </div>
+
+    <!-- meals data (bilingual) -->
+    <div class="grid-meals" id="meals-container"></div>
+
+    <div class="totals-wrapper" id="totalsPanel">
+        <!-- totals injected via js -->
+    </div>
+    <footer>
+        <i class="fas fa-exclamation-triangle"></i> نظام متطور للرياضيين المحترفين (Steroid + GH) — سعرات عالية، بروتين فائق، كارب معقد + دهون صحية. <br>
+        استشر طبيبك قبل بدء أي نظام | Designed for maximal hypertrophy & size
+    </footer>
+</div>
+
+<script>
+    // Meal database (bilingual)
+    const mealsData = [
+        {
+            id: 1,
+            icon: "🌅",
+            arabic: { name: "الوجبة 1 - الإفطار الضخم (بعد GH)", time: "7:00 صباحاً", items: [
+                { item_ar: "بيض كامل", qty_ar: "8 بيضات", item_en: "Whole eggs", qty_en: "8 eggs" },
+                { item_ar: "شوفان", qty_ar: "150 جرام", item_en: "Oats", qty_en: "150g" },
+                { item_ar: "موز", qty_ar: "2 حبة", item_en: "Bananas", qty_en: "2 pcs" },
+                { item_ar: "زبدة فول سوداني", qty_ar: "40 جرام", item_en: "Peanut butter", qty_en: "40g" },
+                { item_ar: "عسل طبيعي", qty_ar: "20 جرام", item_en: "Honey", qty_en: "20g" }
+            ], macros: { cal: "980", pro: "52g", carb: "98g", fat: "42g" } },
+            english: { name: "MEAL 1 - MONSTER BREAKFAST (post GH)", time: "7:00 AM", items: [
+                { item_en: "Whole eggs", qty_en: "8 eggs", item_ar: "بيض كامل", qty_ar: "8 بيضات" },
+                { item_en: "Oats", qty_en: "150g", item_ar: "شوفان", qty_ar: "150 جرام" },
+                { item_en: "Bananas", qty_en: "2 pcs", item_ar: "موز", qty_ar: "2 حبة" },
+                { item_en: "Peanut butter", qty_en: "40g", item_ar: "زبدة فول سوداني", qty_ar: "40 جرام" },
+                { item_en: "Raw honey", qty_en: "20g", item_ar: "عسل طبيعي", qty_ar: "20 جرام" }
+            ], macros: { cal: "980", pro: "52g", carb: "98g", fat: "42g" } }
+        },
+        {
+            id: 2,
+            icon: "🥩",
+            arabic: { name: "الوجبة 2 - قبل التمرين (هاي فوليوم)", time: "11:00 صباحاً", items: [
+                { item_ar: "صدور دجاج", qty_ar: "250 جرام", item_en: "Chicken breast", qty_en: "250g" },
+                { item_ar: "أرز باسمتي", qty_ar: "200 جرام (جاف)", item_en: "Basmati rice", qty_en: "200g dry" },
+                { item_ar: "أفوكادو", qty_ar: "1 حبة وسط", item_en: "Avocado", qty_en: "1 medium" },
+                { item_ar: "زيت زيتون", qty_ar: "15 مل", item_en: "Olive oil", qty_en: "15ml" }
+            ], macros: { cal: "1040", pro: "70g", carb: "138g", fat: "27g" } },
+            english: { name: "MEAL 2 - PRE-WORKOUT (High Volume)", time: "11:00 AM", items: [
+                { item_en: "Chicken breast", qty_en: "250g", item_ar: "صدور دجاج", qty_ar: "250 جرام" },
+                { item_en: "Basmati rice", qty_en: "200g dry", item_ar: "أرز باسمتي", qty_ar: "200 جرام" },
+                { item_en: "Avocado", qty_en: "1 medium", item_ar: "أفوكادو", qty_ar: "1 حبة" },
+                { item_en: "Olive oil", qty_en: "15ml", item_ar: "زيت زيتون", qty_ar: "15 مل" }
+            ], macros: { cal: "1040", pro: "70g", carb: "138g", fat: "27g" } }
+        },
+        {
+            id: 3,
+            icon: "💪",
+            arabic: { name: "الوجبة 3 - بعد التمرين مباشرة (نافذة الابتنائية)", time: "بعد التمرين", items: [
+                { item_ar: "واي بروتين", qty_ar: "50 جرام (سكوب ونص)", item_en: "Whey Isolate", qty_en: "50g" },
+                { item_ar: "دكستروز / Maltodextrin", qty_ar: "70 جرام", item_en: "Dextrose/Malto", qty_en: "70g" },
+                { item_ar: "كرياتين", qty_ar: "5 جرام", item_en: "Creatine", qty_en: "5g" },
+                { item_ar: "موزة", qty_ar: "1 حبة", item_en: "Banana", qty_en: "1 pc" }
+            ], macros: { cal: "610", pro: "42g", carb: "94g", fat: "4g" } },
+            english: { name: "MEAL 3 - POST WORKOUT (Anabolic Window)", time: "Post training", items: [
+                { item_en: "Whey Isolate", qty_en: "50g", item_ar: "واي بروتين", qty_ar: "50 جرام" },
+                { item_en: "Dextrose/Maltodextrin", qty_en: "70g", item_ar: "دكستروز", qty_ar: "70 جرام" },
+                { item_en: "Creatine Monohydrate", qty_en: "5g", item_ar: "كرياتين", qty_ar: "5 جرام" },
+                { item_en: "Banana", qty_en: "1 pc", item_ar: "موزة", qty_ar: "1 حبة" }
+            ], macros: { cal: "610", pro: "42g", carb: "94g", fat: "4g" } }
+        },
+        {
+            id: 4,
+            icon: "🍚",
+            arabic: { name: "الوجبة 4 - الغداء الصلب (لحم أحمر)", time: "2:00 ظهراً", items: [
+                { item_ar: "لحم بقري (10% دهن)", qty_ar: "250 جرام", item_en: "Lean beef (10% fat)", qty_en: "250g" },
+                { item_ar: "بطاطا حلوة", qty_ar: "300 جرام", item_en: "Sweet potato", qty_en: "300g" },
+                { item_ar: "بروكلي", qty_ar: "150 جرام", item_en: "Broccoli", qty_en: "150g" },
+                { item_ar: "زيت جوز الهند", qty_ar: "10 جرام", item_en: "Coconut oil", qty_en: "10g" }
+            ], macros: { cal: "985", pro: "62g", carb: "82g", fat: "45g" } },
+            english: { name: "MEAL 4 - SOLID LUNCH (Red Meat)", time: "2:00 PM", items: [
+                { item_en: "Lean beef (10% fat)", qty_en: "250g", item_ar: "لحم بقري", qty_ar: "250 جرام" },
+                { item_en: "Sweet potato", qty_en: "300g", item_ar: "بطاطا حلوة", qty_ar: "300 جرام" },
+                { item_en: "Broccoli", qty_en: "150g", item_ar: "بروكلي", qty_ar: "150 جرام" },
+                { item_en: "Coconut oil", qty_en: "10g", item_ar: "زيت جوز الهند", qty_ar: "10 جرام" }
+            ], macros: { cal: "985", pro: "62g", carb: "82g", fat: "45g" } }
+        },
+        {
+            id: 5,
+            icon: "🥩🍚",
+            arabic: { name: "الوجبة 5 - الوجبة المسائية (أسماك أو دجاج)", time: "6:00 مساءً", items: [
+                { item_ar: "سمك سلمون / تونة", qty_ar: "220 جرام", item_en: "Salmon/Tuna", qty_en: "220g" },
+                { item_ar: "كينوا أو أرز أسمر", qty_ar: "180 جرام (جاف)", item_en: "Quinoa/Brown rice", qty_en: "180g dry" },
+                { item_ar: "زيت زيتون", qty_ar: "15 مل", item_en: "Olive oil", qty_en: "15ml" },
+                { item_ar: "خضار مشكل", qty_ar: "200 جرام", item_en: "Mixed veggies", qty_en: "200g" }
+            ], macros: { cal: "1085", pro: "64g", carb: "110g", fat: "44g" } },
+            english: { name: "MEAL 5 - EVENING FEAST (Fish/Chicken)", time: "6:00 PM", items: [
+                { item_en: "Salmon or Tuna", qty_en: "220g", item_ar: "سلمون", qty_ar: "220 جرام" },
+                { item_en: "Quinoa/Brown rice", qty_en: "180g dry", item_ar: "كينوا", qty_ar: "180 جرام" },
+                { item_en: "Olive oil", qty_en: "15ml", item_ar: "زيت زيتون", qty_ar: "15 مل" },
+                { item_en: "Mixed vegetables", qty_en: "200g", item_ar: "خضار مشكل", qty_ar: "200 جرام" }
+            ], macros: { cal: "1085", pro: "64g", carb: "110g", fat: "44g" } }
+        },
+        {
+            id: 6,
+            icon: "🌙",
+            arabic: { name: "الوجبة 6 - قبل النوم (كازين + GH boost)", time: "10:00 مساءً", items: [
+                { item_ar: "جبنة قريش (كوتاج)", qty_ar: "200 جرام", item_en: "Cottage cheese", qty_en: "200g" },
+                { item_ar: "زبادي يوناني", qty_ar: "150 جرام", item_en: "Greek yogurt", qty_en: "150g" },
+                { item_ar: "لوز / جوز", qty_ar: "30 جرام", item_en: "Almonds/Walnuts", qty_en: "30g" },
+                { item_ar: "بذور شيا", qty_ar: "15 جرام", item_en: "Chia seeds", qty_en: "15g" }
+            ], macros: { cal: "540", pro: "48g", carb: "26g", fat: "30g" } },
+            english: { name: "MEAL 6 - BEDTIME (Casein + GH synergy)", time: "10:00 PM", items: [
+                { item_en: "Cottage cheese", qty_en: "200g", item_ar: "جبنة قريش", qty_ar: "200 جرام" },
+                { item_en: "Greek yogurt", qty_en: "150g", item_ar: "زبادي يوناني", qty_ar: "150 جرام" },
+                { item_en: "Almonds/Walnuts", qty_en: "30g", item_ar: "لوز", qty_ar: "30 جرام" },
+                { item_en: "Chia seeds", qty_en: "15g", item_ar: "بذور شيا", qty_ar: "15 جرام" }
+            ], macros: { cal: "540", pro: "48g", carb: "26g", fat: "30g" } }
+        }
+    ];
+
+    // totals summation
+    function calculateTotals() {
+        let totalCal = 0, totalPro = 0, totalCarb = 0, totalFat = 0;
+        mealsData.forEach(meal => {
+            const m = meal.arabic.macros; // macros same for both langs
+            totalCal += parseInt(m.cal) || 0;
+            totalPro += parseInt(m.pro) || 0;
+            totalCarb += parseInt(m.carb) || 0;
+            totalFat += parseInt(m.fat) || 0;
+        });
+        return { cal: totalCal, pro: totalPro, carb: totalCarb, fat: totalFat };
+    }
+
+    // Render function based on active language 'ar' or 'en'
+    let currentLang = 'ar'; // default arabic
+
+    function render() {
+        const container = document.getElementById('meals-container');
+        const totalsPanel = document.getElementById('totalsPanel');
+        if (!container) return;
+
+        // meals rendering
+        let mealsHtml = '';
+        for (let meal of mealsData) {
+            const langData = currentLang === 'ar' ? meal.arabic : meal.english;
+            const macro = meal.arabic.macros; // same data numeric
+            const icon = meal.icon;
+            const itemsArray = langData.items;
+            // Build items list
+            let itemsHtml = '';
+            for (let it of itemsArray) {
+                if (currentLang === 'ar') {
+                    itemsHtml += `<li><strong>${it.item_ar}</strong> <span>${it.qty_ar}</span></li>`;
+                } else {
+                    itemsHtml += `<li><strong>${it.item_en}</strong> <span>${it.qty_en}</span></li>`;
+                }
+            }
+
+            mealsHtml += `
+                <div class="meal-card">
+                    <div class="card-header">
+                        <i>${icon}</i>
+                        <h2>${langData.name}</h2>
+                        <div class="time-badge"><i class="far fa-clock"></i> ${langData.time}</div>
+                    </div>
+                    <div class="meal-content">
+                        <div class="food-list">
+                            <ul>
+                                ${itemsHtml}
+                            </ul>
+                        </div>
+                        <div class="macro-box">
+                            <p><i class="fas fa-fire"></i> ${currentLang === 'ar' ? 'سعرات' : 'Calories'}: <strong>${macro.cal}</strong></p>
+                            <p><i class="fas fa-drumstick-bite"></i> ${currentLang === 'ar' ? 'بروتين' : 'Protein'}: <strong>${macro.pro}</strong></p>
+                            <p><i class="fas fa-bread-slice"></i> ${currentLang === 'ar' ? 'كارب' : 'Carbs'}: <strong>${macro.carb}</strong></p>
+                            <p><i class="fas fa-oil-can"></i> ${currentLang === 'ar' ? 'دهون' : 'Fats'}: <strong>${macro.fat}</strong></p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        container.innerHTML = mealsHtml;
+
+        // totals section
+        const totals = calculateTotals();
+        const totalCal = totals.cal, totalPro = totals.pro, totalCarb = totals.carb, totalFat = totals.fat;
+        const totalCalDisplay = totalCal + (currentLang === 'ar' ? ' سعرة' : ' kcal');
+        const proteinDisplay = totalPro + 'g', carbDisplay = totalCarb + 'g', fatDisplay = totalFat + 'g';
+        
+        totalsPanel.innerHTML = `
+            <div class="total-stats">
+                <div class="total-item"><span>🔥 ${currentLang === 'ar' ? 'إجمالي السعرات' : 'TOTAL CALORIES'}</span> <span>${totalCalDisplay}</span></div>
+                <div class="total-item"><span>🥩 ${currentLang === 'ar' ? 'بروتين' : 'PROTEIN'}</span> <span>${proteinDisplay}</span></div>
+                <div class="total-item"><span>🍚 ${currentLang === 'ar' ? 'كاربوهيدرات' : 'CARBS'}</span> <span>${carbDisplay}</span></div>
+                <div class="total-item"><span>🥑 ${currentLang === 'ar' ? 'دهون' : 'FATS'}</span> <span>${fatDisplay}</span></div>
+            </div>
+            <div class="note-roid">
+                <i class="fas fa-pills"></i> ${currentLang === 'ar' ? '⚡ نظام مخصص لمنشطات + GH: سعرات عالية ~5240 سعرة لدعم التعضيل القصوى وزيادة الحجم' : '⚡ Tailored for AAS+GH: high surplus ~5240 kcal to maximize hypertrophy & size'}
+            </div>
+        `;
+    }
+
+    // switch lang & re-render
+    function setLanguage(lang) {
+        currentLang = lang;
+        // update active button style and direction
+        const btnAr = document.getElementById('btn-ar');
+        const btnEn = document.getElementById('btn-en');
+        if (lang === 'ar') {
+            btnAr.classList.add('active');
+            btnEn.classList.remove('active');
+            document.body.setAttribute('dir', 'rtl');
+            document.body.style.textAlign = 'right';
+            document.querySelector('.container').style.direction = 'rtl';
+        } else {
+            btnEn.classList.add('active');
+            btnAr.classList.remove('active');
+            document.body.setAttribute('dir', 'ltr');
+            document.body.style.textAlign = 'left';
+            document.querySelector('.container').style.direction = 'ltr';
+        }
+        render();
+    }
+
+    // event listeners
+    document.getElementById('btn-ar').addEventListener('click', () => setLanguage('ar'));
+    document.getElementById('btn-en').addEventListener('click', () => setLanguage('en'));
+
+    // initial render
+    setLanguage('ar');
+</script>
+</body>
+</html>
